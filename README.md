@@ -1,75 +1,44 @@
-# React + TypeScript + Vite
+# NotesX
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+O NotesX é um app de notas moderno, rápido e pensado para funcionar 100% offline usando tecnologias de PWA. A ideia é simples: um bloquinho digital elegante, intuitivo e que não depende de servidor. Você abre, escreve, salva e pronto — tudo direto no navegador.
 
-Currently, two official plugins are available:
+## Principais recursos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- PWA completo (instalável, offline, cache otimizado)
+- Criar, editar e organizar notas
+- Armazenamento local persistente
+- Interface rápida, clean e responsiva
+- Boot ultra rápido via Vite + React
 
-## React Compiler
+## Tecnologias & Packages
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+### Core
 
-Note: This will impact Vite dev & build performances.
+- React 19
+- React Router DOM 7 (navegação)
+- Zustand (estado global minimalista)
+- Zod (validação de dados)
 
-## Expanding the ESLint configuration
+### PWA
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Workbox-build / workbox-window (service worker, cache, estratégia offline)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### UI
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- TailwindCSS 4
+- Tailwind Typography
+- Lucide-react (ícones)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Dev & Build
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- Vite 7 (bundler ultra rápido)
+- TypeScript
+- ESLint + Typescript ESLint
+- React Compiler (babel-plugin-react-compiler)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- `npm run dev` — inicia o ambiente de desenvolvimento
+- `npm run build` — gera build de produção
+- `npm run preview` — serve a build para testes
+- `npm run lint` — roda o ESLint
